@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import type { DailyContent } from '../lib/daily'
+import { useLanguage } from '../i18n'
+import type { UiKey } from '../i18n'
 import { Gatito } from './Gatito'
 
 const PALETTE = [
@@ -22,8 +24,10 @@ type DrawCanvasProps = {
 }
 
 type Point = { x: number; y: number }
+type MessageKey = Extract<UiKey, 'msgSaved' | 'msgSaveError' | 'msgDownloadFailed' | 'msgPhotoPlaced'>
 
 export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanvasProps) {
+  const { t } = useLanguage()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const historyRef = useRef<ImageData[]>([])
@@ -34,7 +38,7 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
   const [size, setSize] = useState(BRUSH_SIZES[1])
   const [eraser, setEraser] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
+  const [messageKey, setMessageKey] = useState<MessageKey | null>(null)
 
   const resizeCanvas = () => {
     const canvas = canvasRef.current
@@ -189,13 +193,13 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
 
   const handleSave = async () => {
     setBusy(true)
-    setMessage(null)
+    setMessageKey(null)
     try {
       const blob = await canvasToBlob()
       await onSaved(blob)
-      setMessage('Saved on this device — Gatito is proud.')
+      setMessageKey('msgSaved')
     } catch {
-      setMessage('Could not save. Try again?')
+      setMessageKey('msgSaveError')
     } finally {
       setBusy(false)
     }
@@ -211,7 +215,7 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
       a.click()
       URL.revokeObjectURL(url)
     } catch {
-      setMessage('Download failed.')
+      setMessageKey('msgDownloadFailed')
     }
   }
 
@@ -234,7 +238,7 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
       ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh)
       URL.revokeObjectURL(url)
       pushHistory()
-      setMessage('Photo placed on the page — doodle over it or save.')
+      setMessageKey('msgPhotoPlaced')
     }
     img.src = url
   }
@@ -244,13 +248,13 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
       <header className="draw__header">
         <div>
           <p className="eyebrow">
-            <span lang="ja">アトリエ</span> · Studio
+            <span lang="ja">アトリエ</span> · {t('drawStudio')}
           </p>
           <h1 className="draw__title">
             <span className="heading-jp" lang="ja">
               描く
             </span>
-            Draw today’s prompt
+            {t('drawTitle')}
           </h1>
           <p className="draw__prompt">{daily.prompt.text}</p>
           {daily.prompt.hint ? <p className="prompt-card__hint">{daily.prompt.hint}</p> : null}
@@ -258,15 +262,15 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
         <Gatito mood={gatitoMood} size={72} />
       </header>
 
-      <div className="toolbar" role="toolbar" aria-label="Drawing tools">
-        <div className="toolbar__group" aria-label="Colors">
+      <div className="toolbar" role="toolbar" aria-label={t('drawingTools')}>
+        <div className="toolbar__group" aria-label={t('colors')}>
           {PALETTE.map((swatch) => (
             <button
               key={swatch}
               type="button"
               className={`swatch ${!eraser && color === swatch ? 'is-active' : ''}`}
               style={{ background: swatch }}
-              aria-label={`Color ${swatch}`}
+              aria-label={`${t('colorSwatch')} ${swatch}`}
               onClick={() => {
                 setColor(swatch)
                 setEraser(false)
@@ -275,7 +279,7 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
           ))}
         </div>
 
-        <div className="toolbar__group" aria-label="Brush size">
+        <div className="toolbar__group" aria-label={t('brushSize')}>
           {BRUSH_SIZES.map((s) => (
             <button
               key={s}
@@ -285,7 +289,7 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
                 setSize(s)
                 setEraser(false)
               }}
-              aria-label={`Brush size ${s}`}
+              aria-label={`${t('brushSize')} ${s}`}
             >
               <span style={{ width: s, height: s }} />
             </button>
@@ -298,13 +302,13 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
             className={`tool-btn ${eraser ? 'is-active' : ''}`}
             onClick={() => setEraser((v) => !v)}
           >
-            Eraser
+            {t('eraser')}
           </button>
           <button type="button" className="tool-btn" onClick={undo}>
-            Undo
+            {t('undo')}
           </button>
           <button type="button" className="tool-btn" onClick={clearCanvas}>
-            Clear
+            {t('clear')}
           </button>
         </div>
       </div>
@@ -323,7 +327,7 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
 
       <div className="draw__actions">
         <label className="btn btn--ghost file-btn">
-          Photo / upload
+          {t('photoUpload')}
           <input
             type="file"
             accept="image/*"
@@ -333,14 +337,14 @@ export function DrawCanvas({ daily, existingUrl, onSaved, gatitoMood }: DrawCanv
           />
         </label>
         <button type="button" className="btn btn--ghost" onClick={handleDownload}>
-          Download
+          {t('download')}
         </button>
         <button type="button" className="btn btn--primary" disabled={busy} onClick={handleSave}>
-          {busy ? 'Saving…' : 'Save drawing'}
+          {busy ? t('saving') : t('saveDrawing')}
         </button>
       </div>
 
-      {message ? <p className="draw__message">{message}</p> : null}
+      {messageKey ? <p className="draw__message">{t(messageKey)}</p> : null}
     </section>
   )
 }

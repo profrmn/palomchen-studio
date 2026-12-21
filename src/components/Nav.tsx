@@ -1,3 +1,5 @@
+import { useLanguage } from '../i18n'
+
 export type TabId = 'today' | 'draw' | 'gallery' | 'story' | 'play'
 
 type NavProps = {
@@ -5,17 +7,20 @@ type NavProps = {
   onChange: (tab: TabId) => void
 }
 
-const tabs: { id: TabId; label: string; jp: string }[] = [
-  { id: 'today', label: 'Today', jp: '今日' },
-  { id: 'draw', label: 'Draw', jp: '描く' },
-  { id: 'gallery', label: 'Art', jp: '画廊' },
-  { id: 'story', label: 'Story', jp: '物語' },
-  { id: 'play', label: 'Play', jp: '遊び' },
-]
+const tabs: { id: TabId; labelKey: 'tabToday' | 'tabDraw' | 'tabArt' | 'tabStory' | 'tabPlay'; jp: string }[] =
+  [
+    { id: 'today', labelKey: 'tabToday', jp: '今日' },
+    { id: 'draw', labelKey: 'tabDraw', jp: '描く' },
+    { id: 'gallery', labelKey: 'tabArt', jp: '画廊' },
+    { id: 'story', labelKey: 'tabStory', jp: '物語' },
+    { id: 'play', labelKey: 'tabPlay', jp: '遊び' },
+  ]
 
 export function Nav({ active, onChange }: NavProps) {
+  const { t } = useLanguage()
+
   return (
-    <nav className="nav" aria-label="Main">
+    <nav className="nav" aria-label={t('navAria')}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
@@ -27,7 +32,7 @@ export function Nav({ active, onChange }: NavProps) {
           <span className="nav__jp" lang="ja">
             {tab.jp}
           </span>
-          <span className="nav__en">{tab.label}</span>
+          <span className="nav__en">{t(tab.labelKey)}</span>
         </button>
       ))}
     </nav>

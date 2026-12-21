@@ -1,4 +1,6 @@
+import { useLanguage } from '../i18n'
 import { Gatito } from './Gatito'
+import { LanguageToggle } from './LanguageToggle'
 import { FujiSilhouette, InkBrushDivider, SakuraPetals, SeigaihaBg, ToriiMark } from './JapaneseMotifs'
 
 type WelcomeProps = {
@@ -6,12 +8,16 @@ type WelcomeProps = {
 }
 
 export function Welcome({ onEnter }: WelcomeProps) {
+  const { t } = useLanguage()
+
   return (
-    <section className="welcome" aria-label="Welcome">
+    <section className="welcome" aria-label={t('welcomeAria')}>
       <SeigaihaBg className="welcome__seigaiha" />
       <SakuraPetals />
       <div className="welcome__wash" aria-hidden="true" />
       <FujiSilhouette className="welcome__fuji" />
+
+      <LanguageToggle className="lang-toggle--welcome" />
 
       <div className="welcome__seal" aria-hidden="true">
         <span>安</span>
@@ -23,16 +29,13 @@ export function Welcome({ onEnter }: WelcomeProps) {
       <div className="welcome__content">
         <p className="welcome__from">
           <span lang="ja">アンディより</span>
-          <span>From Andy, with love</span>
+          <span>{t('welcomeFrom')}</span>
         </p>
         <h1 className="welcome__title">
           Hola,
           <span>Palömchen</span>
         </h1>
-        <p className="welcome__lede">
-          This is your little daily creative space — a prompt, a note from me, and a place to
-          doodle. Everything stays on your phone. Gatito is already waiting.
-        </p>
+        <p className="welcome__lede">{t('welcomeLede')}</p>
 
         <div className="welcome__mascot">
           <Gatito mood="wave" size={128} />
@@ -42,7 +45,7 @@ export function Welcome({ onEnter }: WelcomeProps) {
           <span lang="ja" className="btn__jp">
             入る
           </span>
-          Enter your studio
+          {t('welcomeCta')}
         </button>
       </div>
 

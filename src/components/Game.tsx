@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useLanguage } from '../i18n'
+import type { UiKey } from '../i18n'
 import { Gatito } from './Gatito'
 import { InkBrushDivider } from './JapaneseMotifs'
 
@@ -11,7 +13,7 @@ const RUN_SPEED_BASE = 220
 
 type Biome = {
   id: string
-  label: string
+  labelKey: Extract<UiKey, 'biomeShanghai' | 'biomeBlackForest' | 'biomeSevilla' | 'biomePortugal'>
   sky: [string, string]
   ground: string
   accent: string
@@ -20,28 +22,28 @@ type Biome = {
 const BIOMES: Biome[] = [
   {
     id: 'shanghai',
-    label: 'Shanghai',
+    labelKey: 'biomeShanghai',
     sky: ['#1a2740', '#5c7394'],
     ground: '#3a3a42',
     accent: '#c23a2b',
   },
   {
     id: 'forest',
-    label: 'Black Forest',
+    labelKey: 'biomeBlackForest',
     sky: ['#2a3a2a', '#5f7a4f'],
     ground: '#3d4f36',
     accent: '#c5a46e',
   },
   {
     id: 'sevilla',
-    label: 'Sevilla',
+    labelKey: 'biomeSevilla',
     sky: ['#d4843a', '#f3d0d4'],
     ground: '#c5a46e',
     accent: '#c23a2b',
   },
   {
     id: 'portugal',
-    label: 'Portugal',
+    labelKey: 'biomePortugal',
     sky: ['#2f6b5a', '#8aa078'],
     ground: '#5f7a4f',
     accent: '#e8a8b0',
@@ -73,23 +75,23 @@ function saveHigh(score: number) {
   }
 }
 
-function endLine(score: number, high: number): string {
-  if (score >= high && score > 0) {
-    return 'New high score, mi amor — Gatito is so proud of you.'
-  }
-  if (score >= 400) return 'What a journey — from Shanghai to Portugal with yarn in his paws.'
-  if (score >= 200) return 'Asia would high-five that run. Treats for everyone.'
-  return 'Even short adventures count. Gatito still chooses you every time.'
+function endLineKey(score: number, high: number): Extract<UiKey, 'endHigh' | 'endGreat' | 'endGood' | 'endSoft'> {
+  if (score >= high && score > 0) return 'endHigh'
+  if (score >= 400) return 'endGreat'
+  if (score >= 200) return 'endGood'
+  return 'endSoft'
 }
 
 export function Game() {
+  const { t, tf } = useLanguage()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const asiaLabelRef = useRef(t('asiaYell'))
+  const biomeLabelsRef = useRef<string[]>([])
   const [phase, setPhase] = useState<Phase>('ready')
   const [score, setScore] = useState(0)
   const [high, setHigh] = useState(readHigh)
   const [timeLeft, setTimeLeft] = useState(SESSION_SECONDS)
-  const [biomeLabel, setBiomeLabel] = useState(BIOMES[0].label)
 
   const stateRef = useRef({
     phase: 'ready' as Phase,
@@ -112,6 +114,19 @@ export function Game() {
     shownScore: 0,
     shownTime: SESSION_SECONDS,
   })
+
+  const biomeLabels = useMemo(
+    () => BIOMES.map((b) => t(b.labelKey)),
+    [t],
+  )
+  const [biomeLabel, setBiomeLabel] = useState(biomeLabels[0])
+  const asiaYell = t('asiaYell')
+
+  useEffect(() => {
+    asiaLabelRef.current = asiaYell
+    biomeLabelsRef.current = biomeLabels
+    setBiomeLabel(biomeLabels[stateRef.current.biomeIndex] ?? biomeLabels[0])
+  }, [biomeLabels, asiaYell])
 
   const resize = useCallback(() => {
     const canvas = canvasRef.current
@@ -160,7 +175,7 @@ export function Game() {
     setPhase('playing')
     setScore(0)
     setTimeLeft(SESSION_SECONDS)
-    setBiomeLabel(BIOMES[0].label)
+    setBiomeLabel(biomeLabelsRef.current[0] ?? BIOMES[0].id)
   }
 
   const jump = () => {
@@ -218,7 +233,7 @@ export function Game() {
         const nextBiome = Math.min(BIOMES.length - 1, biomeProgress)
         if (nextBiome !== s.biomeIndex) {
           s.biomeIndex = nextBiome
-          setBiomeLabel(BIOMES[nextBiome].label)
+          setBiomeLabel(biomeLabelsRef.current[nextBiome] ?? BIOMES[nextBiome].id)
         }
 
         const speed = RUN_SPEED_BASE + s.score * 0.08 + (SESSION_SECONDS - s.timeLeft) * 1.2
@@ -286,7 +301,7 @@ export function Game() {
         s.lastTs = 0
       }
 
-      drawFrame(ctx, s)
+      drawFrame(ctx, s, asiaLabelRef.current)
       raf = requestAnimationFrame(loop)
     }
     raf = requestAnimationFrame(loop)
@@ -299,20 +314,20 @@ export function Game() {
       <header className="game__header">
         <div>
           <p className="eyebrow">
-            <span lang="ja">遊び</span> · Mini game
+            <span lang="ja">遊び</span> · {t('miniGame')}
           </p>
           <h1 className="game__heading">
             <span className="heading-jp" lang="ja">
               冒険
             </span>
-            Gatito’s Journey
+            {t('gameTitle')}
           </h1>
-          <p className="game__sub">Tap to hop · collect yarn · dodge shoes</p>
+          <p className="game__sub">{t('gameSub')}</p>
         </div>
-        <div className="streak" title="High score">
+        <div className="streak" title={t('highScore')}>
           <span className="streak__count">{high}</span>
           <span className="streak__label">
-            <span lang="ja">最高</span> best
+            <span lang="ja">最高</span> {t('best')}
           </span>
         </div>
       </header>
@@ -320,7 +335,7 @@ export function Game() {
       <InkBrushDivider className="section-brush" />
 
       <div className="game__hud">
-        <span>Score {score}</span>
+        <span>{tf('score', { n: score })}</span>
         <span>{biomeLabel}</span>
         <span>{phase === 'ready' ? `${SESSION_SECONDS}s` : `${timeLeft}s`}</span>
       </div>
@@ -334,36 +349,31 @@ export function Game() {
           else if (phase === 'playing') jump()
         }}
       >
-        <canvas ref={canvasRef} className="game__canvas" aria-label="Gatito journey game" />
+        <canvas ref={canvasRef} className="game__canvas" aria-label={t('gameCanvasAria')} />
         {phase === 'ready' ? (
           <div className="game__overlay">
             <Gatito mood="wave" size={72} />
-            <p className="game__overlay-title">Ready, Gatito?</p>
-            <p className="game__overlay-body">
-              Hop through Shanghai, the Black Forest, Sevilla, and Portugal. Grab yarn balls &amp;
-              treats. Asia might pop by for a cheeky high-five.
-            </p>
+            <p className="game__overlay-title">{t('readyGatito')}</p>
+            <p className="game__overlay-body">{t('gameIntro')}</p>
             <button type="button" className="btn btn--primary" onClick={resetRun}>
-              Start journey
+              {t('startJourney')}
             </button>
           </div>
         ) : null}
         {phase === 'over' ? (
           <div className="game__overlay game__overlay--end">
             <Gatito mood="proud" size={72} />
-            <p className="game__overlay-title">Journey complete</p>
-            <p className="game__overlay-score">{score} points</p>
-            <p className="game__overlay-body">{endLine(score, high)}</p>
+            <p className="game__overlay-title">{t('journeyComplete')}</p>
+            <p className="game__overlay-score">{tf('points', { n: score })}</p>
+            <p className="game__overlay-body">{t(endLineKey(score, high))}</p>
             <button type="button" className="btn btn--primary" onClick={resetRun}>
-              Play again
+              {t('playAgain')}
             </button>
           </div>
         ) : null}
       </div>
 
-      <p className="game__hint">
-        Short sessions (~1–2 min) · offline · high score saved on this phone
-      </p>
+      <p className="game__hint">{t('gameHint')}</p>
     </section>
   )
 }
@@ -435,6 +445,7 @@ function drawFrame(
     phase: Phase
     invuln: number
   },
+  asiaLabel: string,
 ) {
   const biome = BIOMES[s.biomeIndex]
   const g = ctx.createLinearGradient(0, 0, 0, s.height)
@@ -493,7 +504,7 @@ function drawFrame(
   for (const e of s.entities) {
     if (e.kind === 'yarn') drawYarn(ctx, e.x, e.y, e.r)
     else if (e.kind === 'treat') drawTreat(ctx, e.x, e.y, e.r)
-    else if (e.kind === 'asia') drawAsia(ctx, e.x, e.y)
+    else if (e.kind === 'asia') drawAsia(ctx, e.x, e.y, asiaLabel)
     else drawObstacle(ctx, e.x, e.y, e.w, e.h, biome.accent)
   }
 
@@ -571,7 +582,7 @@ function drawGatitoSprite(ctx: CanvasRenderingContext2D, x: number, groundY: num
   ctx.stroke()
 }
 
-function drawAsia(ctx: CanvasRenderingContext2D, x: number, groundY: number) {
+function drawAsia(ctx: CanvasRenderingContext2D, x: number, groundY: number, label: string) {
   const y = groundY - 28
   ctx.fillStyle = '#5A534A'
   ctx.beginPath()
@@ -587,7 +598,7 @@ function drawAsia(ctx: CanvasRenderingContext2D, x: number, groundY: number) {
   ctx.fill()
   ctx.fillStyle = 'rgba(255,248,242,0.85)'
   ctx.font = '11px sans-serif'
-  ctx.fillText('Asia!', x - 14, y - 22)
+  ctx.fillText(label, x - 14, y - 22)
 }
 
 function drawYarn(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {

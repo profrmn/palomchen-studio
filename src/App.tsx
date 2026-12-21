@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { DrawCanvas } from './components/DrawCanvas'
 import { Gallery } from './components/Gallery'
 import { Game } from './components/Game'
+import { LanguageToggle } from './components/LanguageToggle'
 import { Nav, type TabId } from './components/Nav'
 import { Storybook } from './components/Storybook'
 import { Today } from './components/Today'
 import { SakuraPetals, SeigaihaBg } from './components/JapaneseMotifs'
 import { Welcome } from './components/Welcome'
+import { useLanguage } from './i18n'
 import { getDailyContent } from './lib/daily'
 import {
   deleteDrawing,
@@ -21,8 +23,9 @@ import { computeStreak } from './lib/streak'
 const WELCOME_KEY = 'palomchen-studio-welcome-seen'
 
 export default function App() {
+  const { lang } = useLanguage()
   const [now, setNow] = useState(() => new Date())
-  const daily = useMemo(() => getDailyContent(now), [now])
+  const daily = useMemo(() => getDailyContent(now, lang), [now, lang])
   const greeting = useMemo(() => getDailyGreeting(now), [now])
   const [tab, setTab] = useState<TabId>('today')
   const [showWelcome, setShowWelcome] = useState(() => {
@@ -108,11 +111,13 @@ export default function App() {
   }
 
   const handleSave = async (blob: Blob) => {
+    // Persist English snapshots for offline fallback; gallery re-resolves by date + lang.
+    const enDaily = getDailyContent(now, 'en')
     await saveDrawing({
       dateKey: daily.dateKey,
-      promptText: daily.prompt.text,
-      promptHint: daily.prompt.hint,
-      note: daily.note,
+      promptText: enDaily.prompt.text,
+      promptHint: enDaily.prompt.hint,
+      note: enDaily.note,
       imageBlob: blob,
     })
     await refresh()
@@ -132,6 +137,7 @@ export default function App() {
     <div className="app-shell">
       <SeigaihaBg className="app-seigaiha" />
       <SakuraPetals />
+      <LanguageToggle className="lang-toggle--app" />
       <main className="app-main">
         {tab === 'today' ? (
           <Today

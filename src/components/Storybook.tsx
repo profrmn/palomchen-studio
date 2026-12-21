@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from 'react'
 import { STORY_PAGES } from '../data/story'
+import { useLanguage } from '../i18n'
 import { resolveStoryImage } from '../lib/storyImages'
 import { InkBrushDivider } from './JapaneseMotifs'
 
@@ -18,6 +19,7 @@ function readSavedPage(): number {
 }
 
 export function Storybook() {
+  const { lx, t, tf } = useLanguage()
   const [page, setPage] = useState(readSavedPage)
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   const [imageReady, setImageReady] = useState(false)
@@ -26,6 +28,8 @@ export function Storybook() {
   const animating = useRef(false)
 
   const current = STORY_PAGES[page]
+  const title = lx(current.title)
+  const body = lx(current.body)
 
   useEffect(() => {
     try {
@@ -87,16 +91,16 @@ export function Storybook() {
       <header className="story__header">
         <div>
           <p className="eyebrow">
-            <span lang="ja">絵本</span> · Picture book
+            <span lang="ja">絵本</span> · {t('pictureBook')}
           </p>
           <h1 className="story__heading">
             <span className="heading-jp" lang="ja">
               物語
             </span>
-            Gatito’s Big Adventure
+            {t('storyHeading')}
           </h1>
           <p className="story__progress">
-            Page {page + 1} of {STORY_PAGES.length}
+            {tf('pageOf', { n: page + 1, total: STORY_PAGES.length })}
           </p>
         </div>
       </header>
@@ -126,14 +130,14 @@ export function Storybook() {
               <span className="story__placeholder-jp" lang="ja">
                 {current.titleJp}
               </span>
-              <span className="story__placeholder-en">{current.title}</span>
-              <span className="story__placeholder-hint">Illustration coming soon</span>
+              <span className="story__placeholder-en">{title}</span>
+              <span className="story__placeholder-hint">{t('illustrationSoon')}</span>
             </div>
           )}
           <figcaption className="story__caption">
             <span lang="ja">{current.titleJp}</span>
             <span aria-hidden="true"> · </span>
-            {current.title}
+            {title}
           </figcaption>
         </figure>
 
@@ -143,18 +147,18 @@ export function Storybook() {
             className="btn btn--ghost"
             onClick={prev}
             disabled={page === 0}
-            aria-label="Previous page"
+            aria-label={t('previousPage')}
           >
-            ← Back
+            {t('back')}
           </button>
-          <div className="story__dots" role="tablist" aria-label="Pages">
+          <div className="story__dots" role="tablist" aria-label={t('pages')}>
             {STORY_PAGES.map((p, i) => (
               <button
                 key={p.id}
                 type="button"
                 role="tab"
                 aria-selected={i === page}
-                aria-label={`Page ${i + 1}`}
+                aria-label={tf('pageN', { n: i + 1 })}
                 className={`story__dot ${i === page ? 'is-active' : ''}`}
                 onClick={() => goTo(i, i > page ? 'next' : 'prev')}
               />
@@ -165,18 +169,18 @@ export function Storybook() {
             className="btn btn--primary"
             onClick={next}
             disabled={page === STORY_PAGES.length - 1}
-            aria-label="Next page"
+            aria-label={t('nextPage')}
           >
-            Next →
+            {t('next')}
           </button>
         </div>
 
         <article className="story__text ema-card">
-          <p className="story__body">{current.body}</p>
+          <p className="story__body">{body}</p>
         </article>
       </div>
 
-      <p className="story__hint">Swipe left or right to turn the page</p>
+      <p className="story__hint">{t('swipeHint')}</p>
     </section>
   )
 }

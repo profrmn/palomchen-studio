@@ -1,4 +1,5 @@
 import { useId } from 'react'
+import { useLanguage } from '../i18n'
 
 type GatitoProps = {
   mood?: 'idle' | 'wave' | 'proud' | 'sleep'
@@ -11,6 +12,7 @@ type GatitoProps = {
  * green-gold eyes, pink nose/ears, slender build, maneki raised paw.
  */
 export function Gatito({ mood = 'idle', className = '', size = 96 }: GatitoProps) {
+  const { t } = useLanguage()
   const uid = useId().replace(/:/g, '')
   const white = `gatito-white-${uid}`
   const ginger = `gatito-ginger-${uid}`
@@ -23,7 +25,7 @@ export function Gatito({ mood = 'idle', className = '', size = 96 }: GatitoProps
       height={size}
       viewBox="0 0 120 120"
       role="img"
-      aria-label="Gatito the cat"
+      aria-label={t('gatitoAria')}
     >
       <defs>
         <radialGradient id={white} cx="40%" cy="35%" r="70%">
