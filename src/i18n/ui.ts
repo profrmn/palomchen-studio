@@ -10,6 +10,7 @@ export const ui = {
   tabToday: s('Today', 'Hoy'),
   tabDraw: s('Draw', 'Dibujar'),
   tabArt: s('Art', 'Arte'),
+  tabLetters: s('Letters', 'Cartas'),
   tabStory: s('Story', 'Cuento'),
   tabPlay: s('Play', 'Jugar'),
 
@@ -39,6 +40,30 @@ export const ui = {
   startDoodling: s('Start doodling', 'Empezar a dibujar'),
   savedOnDevice: s('Saved on this device', 'Guardado en este dispositivo'),
   waitingFirstLines: s('Waiting for your first lines', 'Esperando tus primeros trazos'),
+  openWhenTeaserLabel: s('Open When…', 'Ábrela cuando…'),
+  openWhenTeaserBody: s(
+    'A drawer of sealed letters for cozy, creative, playful, and dreaming days — open one whenever your heart asks.',
+    'Un cajón de cartas selladas para días acogedores, creativos, juguetones y soñadores — ábrela cuando el corazón lo pida.',
+  ),
+  openWhenTeaserCta: s('Open the drawer', 'Abrir el cajón'),
+
+  // Letters
+  lettersEyebrow: s('From Andy', 'De Andy'),
+  lettersHeading: s('Open When…', 'Ábrela cuando…'),
+  lettersLede: s(
+    'Sealed little letters for bright moods only. Tap a wax seal when the moment fits — or let me pick one for you.',
+    'Cartitas selladas solo para estados de ánimo luminosos. Toca un sello de lacre cuando encaje el momento — o deja que yo elija una por ti.',
+  ),
+  lettersOpened: s('{opened} / {total} opened', '{opened} / {total} abiertas'),
+  lettersMoodFilter: s('Mood filter', 'Filtro de ánimo'),
+  lettersMoodAll: s('All moods', 'Todos'),
+  lettersPickOne: s('Pick one for me', 'Elige una por mí'),
+  lettersOpenWhen: s('Open when…', 'Ábrela cuando…'),
+  lettersSealed: s('Sealed', 'Sellada'),
+  lettersOpenedSeal: s('Opened · keep forever', 'Abierta · para siempre'),
+  lettersLocked: s('Not yet — a date waits', 'Aún no — espera una fecha'),
+  lettersUnsealing: s('Unsealing…', 'Abriendo el sello…'),
+  lettersKeepClose: s('Keep close', 'Guardar cerquita'),
 
   // Draw
   drawStudio: s('Studio', 'Estudio'),

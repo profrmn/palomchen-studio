@@ -1,20 +1,21 @@
 import { useLanguage } from '../i18n'
+import type { UiKey } from '../i18n'
 
-export type TabId = 'today' | 'draw' | 'gallery' | 'story' | 'play'
+export type TabId = 'today' | 'draw' | 'gallery' | 'letters' | 'story' | 'play'
 
 type NavProps = {
   active: TabId
   onChange: (tab: TabId) => void
 }
 
-const tabs: { id: TabId; labelKey: 'tabToday' | 'tabDraw' | 'tabArt' | 'tabStory' | 'tabPlay'; jp: string }[] =
-  [
-    { id: 'today', labelKey: 'tabToday', jp: '今日' },
-    { id: 'draw', labelKey: 'tabDraw', jp: '描く' },
-    { id: 'gallery', labelKey: 'tabArt', jp: '画廊' },
-    { id: 'story', labelKey: 'tabStory', jp: '物語' },
-    { id: 'play', labelKey: 'tabPlay', jp: '遊び' },
-  ]
+const tabs: { id: TabId; labelKey: UiKey; jp: string }[] = [
+  { id: 'today', labelKey: 'tabToday', jp: '今日' },
+  { id: 'draw', labelKey: 'tabDraw', jp: '描く' },
+  { id: 'gallery', labelKey: 'tabArt', jp: '画廊' },
+  { id: 'letters', labelKey: 'tabLetters', jp: '手紙' },
+  { id: 'story', labelKey: 'tabStory', jp: '物語' },
+  { id: 'play', labelKey: 'tabPlay', jp: '遊び' },
+]
 
 export function Nav({ active, onChange }: NavProps) {
   const { t } = useLanguage()
