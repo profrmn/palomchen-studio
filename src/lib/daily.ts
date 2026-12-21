@@ -1,5 +1,7 @@
 import { notes } from '../data/notes'
 import { prompts, type Prompt } from '../data/prompts'
+import type { Lang } from '../i18n/types'
+import { dateLocale, pick } from '../i18n/types'
 
 /** Local calendar day as YYYY-MM-DD */
 export function toDateKey(date: Date = new Date()): string {
@@ -22,25 +24,39 @@ export function contentIndexForDate(date: Date = new Date()): number {
   return idx < 0 ? idx + len : idx
 }
 
+export type ResolvedPrompt = {
+  text: string
+  hint?: string
+}
+
 export type DailyContent = {
   dateKey: string
   index: number
-  prompt: Prompt
+  prompt: ResolvedPrompt
   note: string
 }
 
-export function getDailyContent(date: Date = new Date()): DailyContent {
-  const index = contentIndexForDate(date)
+function resolvePrompt(prompt: Prompt, lang: Lang): ResolvedPrompt {
   return {
-    dateKey: toDateKey(date),
-    index,
-    prompt: prompts[index],
-    note: notes[index % notes.length],
+    text: pick(lang, prompt.text),
+    hint: prompt.hint ? pick(lang, prompt.hint) : undefined,
   }
 }
 
-export function formatDisplayDate(date: Date = new Date()): string {
-  return date.toLocaleDateString('en-GB', {
+export function getDailyContent(date: Date = new Date(), lang: Lang = 'en'): DailyContent {
+  const index = contentIndexForDate(date)
+  const prompt = prompts[index]
+  const note = notes[index % notes.length]
+  return {
+    dateKey: toDateKey(date),
+    index,
+    prompt: resolvePrompt(prompt, lang),
+    note: pick(lang, note),
+  }
+}
+
+export function formatDisplayDate(date: Date = new Date(), lang: Lang = 'en'): string {
+  return date.toLocaleDateString(dateLocale(lang), {
     weekday: 'long',
     day: 'numeric',
     month: 'long',

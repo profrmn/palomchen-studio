@@ -1,6 +1,7 @@
 import type { DailyContent } from '../lib/daily'
 import { formatDisplayDate } from '../lib/daily'
 import type { Greeting } from '../lib/greetings'
+import { useLanguage } from '../i18n'
 import { Gatito } from './Gatito'
 import { InkBrushDivider } from './JapaneseMotifs'
 
@@ -21,26 +22,28 @@ export function Today({
   onDraw,
   gatitoMood,
 }: TodayProps) {
+  const { lang, t } = useLanguage()
+
   return (
     <section className="today">
       <header className="today__header">
         <div>
           <p className="eyebrow">
-            <span lang="ja">パロムヘン</span> · Studio
+            <span lang="ja">パロムヘン</span> · {t('todayStudio')}
           </p>
           <p className="today__greeting">{greeting.text}</p>
           <h1 className="today__heading">
             <span className="heading-jp" lang="ja">
               今日
             </span>
-            Today’s page
+            {t('todayHeading')}
           </h1>
-          <p className="today__date">{formatDisplayDate()}</p>
+          <p className="today__date">{formatDisplayDate(undefined, lang)}</p>
         </div>
-        <div className="streak" title="Drawing streak">
+        <div className="streak" title={t('streakTitle')}>
           <span className="streak__count">{streak}</span>
           <span className="streak__label">
-            <span lang="ja">連続</span> day streak
+            <span lang="ja">連続</span> {streak === 1 ? t('dayStreakOne') : t('dayStreak')}
           </span>
         </div>
       </header>
@@ -52,14 +55,14 @@ export function Today({
           安
         </div>
         <p className="note-card__label">
-          <span lang="ja">手紙</span> · A note from Andy
+          <span lang="ja">手紙</span> · {t('noteFromAndy')}
         </p>
         <p className="note-card__body">{daily.note}</p>
       </article>
 
       <article className="prompt-card ema-card">
         <p className="prompt-card__label">
-          <span lang="ja">お題</span> · Drawing prompt
+          <span lang="ja">お題</span> · {t('drawingPrompt')}
         </p>
         <h2 className="prompt-card__text">{daily.prompt.text}</h2>
         {daily.prompt.hint ? <p className="prompt-card__hint">{daily.prompt.hint}</p> : null}
@@ -69,10 +72,10 @@ export function Today({
         <Gatito mood={gatitoMood} size={88} />
         <div className="today__actions">
           <button type="button" className="btn btn--primary" onClick={onDraw}>
-            {hasDrawing ? 'Open today’s drawing' : 'Start doodling'}
+            {hasDrawing ? t('openTodaysDrawing') : t('startDoodling')}
           </button>
           <p className="today__status">
-            {hasDrawing ? 'Saved on this device' : 'Waiting for your first lines'}
+            {hasDrawing ? t('savedOnDevice') : t('waitingFirstLines')}
           </p>
         </div>
       </div>

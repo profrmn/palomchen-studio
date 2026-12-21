@@ -214,8 +214,76 @@ p {
   position: relative;
   z-index: 1;
   flex: 1;
-  padding: 1.25rem 1.15rem 8.25rem;
+  /* Extra top pad so the fixed EN|ES toggle never overlaps headers */
+  padding: 2.85rem 1.15rem 8.25rem;
   animation: rise-in 520ms ease both;
+}
+
+/* Language toggle — compact EN | ES pill */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.22rem 0.4rem;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, rgba(255, 252, 245, 0.96), rgba(239, 232, 216, 0.92));
+  border: 1px solid rgba(28, 26, 23, 0.12);
+  box-shadow:
+    0 0 0 1px rgba(197, 164, 110, 0.22),
+    0 8px 20px rgba(28, 26, 23, 0.08);
+  backdrop-filter: blur(10px);
+  z-index: 30;
+}
+
+.lang-toggle--app {
+  position: fixed;
+  top: max(0.7rem, env(safe-area-inset-top));
+  right: max(0.7rem, env(safe-area-inset-right));
+}
+
+.lang-toggle--welcome {
+  /* Sit below the vermilion seal so the two never overlap */
+  position: absolute;
+  top: 5.35rem;
+  right: max(0.85rem, env(safe-area-inset-right));
+  z-index: 4;
+}
+
+.lang-toggle__btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--sumi-soft);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 0.32rem 0.42rem;
+  border-radius: 999px;
+  cursor: pointer;
+  min-width: 1.7rem;
+}
+
+.lang-toggle__btn.is-active {
+  background: rgba(194, 58, 43, 0.12);
+  color: var(--shu-deep);
+  box-shadow: inset 0 0 0 1px rgba(194, 58, 43, 0.22);
+}
+
+.lang-toggle__sep {
+  color: rgba(28, 26, 23, 0.28);
+  font-size: 0.65rem;
+  line-height: 1;
+  user-select: none;
+}
+
+@media (min-width: 720px) {
+  .lang-toggle--app {
+    /* Align with centered shell edge on wider screens */
+    right: max(0.7rem, calc(50% - 240px + 0.7rem));
+  }
 }
 
 /* Nav — washi plaque bar */
