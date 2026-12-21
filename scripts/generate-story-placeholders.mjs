@@ -28,8 +28,9 @@ const pages = [
   { name: '15-ending', label: 'Ending', palette: ['#2F4A6E', '#C5A46E', '#F7F3EA'] },
 ]
 
-const W = 900
-const H = 620
+/* Match finished story paintings: portrait 3:4 */
+const W = 864
+const H = 1152
 
 function escapeXml(s) {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

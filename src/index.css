@@ -1019,12 +1019,15 @@ p {
     0 10px 28px rgba(28, 26, 23, 0.05);
 }
 
+/* Story paintings are portrait 3:4 (864×1152). Fit the full image —
+   never crop faces/details with a landscape cover frame. */
 .story__art {
   display: block;
   width: 100%;
-  aspect-ratio: 900 / 560;
-  max-height: min(42vh, 280px);
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  object-position: center center;
   background: var(--kinari);
   opacity: 0;
   transition: opacity 320ms ease;
@@ -1035,9 +1038,9 @@ p {
 }
 
 .story__placeholder {
-  aspect-ratio: 900 / 560;
-  min-height: 180px;
-  max-height: min(42vh, 280px);
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  min-height: 220px;
   display: grid;
   place-content: center;
   gap: 0.35rem;
