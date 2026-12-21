@@ -2,7 +2,7 @@
 
 A small, installable PWA — a handmade everyday creative space from **Andy** for **Palömchen**.
 
-Daily drawing prompts (Japan / China + personal travels), a short note from Andy each day, an in-app doodle canvas, a private gallery, **Gatito’s Big Adventure** picture book, and a tiny **Gatito’s Journey** hop game. Everything stays on the phone. No accounts. No backend. Works offline after the first visit.
+Daily drawing prompts (Japan / China + personal travels), a short note from Andy each day, an in-app doodle canvas, a private gallery, an **Open When…** drawer of sealed mood letters, **Gatito’s Big Adventure** picture book, and a tiny **Gatito’s Journey** hop game. Everything stays on the phone. No accounts. No backend. Works offline after the first visit. Fully bilingual (**EN / ES**).
 
 ---
 
@@ -179,7 +179,7 @@ After edits, run `npm run build` again and redeploy `dist/`.
 
 ## Privacy
 
-Drawings, gallery, story progress, and game high score never leave the device (IndexedDB + `localStorage`). Clearing site data deletes them — download favorite drawings first.
+Drawings, gallery, opened letters, story progress, language preference, and game high score never leave the device (IndexedDB + `localStorage`). Clearing site data deletes them — download favorite drawings first.
 
 ## Reset welcome / progress
 
@@ -189,6 +189,8 @@ In the browser console:
 localStorage.removeItem('palomchen-studio-welcome-seen')
 localStorage.removeItem('palomchen-studio-story-page')
 localStorage.removeItem('palomchen-studio-game-high')
+localStorage.removeItem('palomchen-studio-letters-opened')
+localStorage.removeItem('palomchen-studio-lang')
 ```
 
 Then reload.

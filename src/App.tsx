@@ -3,6 +3,7 @@ import { DrawCanvas } from './components/DrawCanvas'
 import { Gallery } from './components/Gallery'
 import { Game } from './components/Game'
 import { LanguageToggle } from './components/LanguageToggle'
+import { Letters } from './components/Letters'
 import { Nav, type TabId } from './components/Nav'
 import { Storybook } from './components/Storybook'
 import { Today } from './components/Today'
@@ -146,9 +147,11 @@ export default function App() {
             streak={streak}
             hasDrawing={Boolean(todayUrl)}
             onDraw={() => setTab('draw')}
+            onLetters={() => setTab('letters')}
             gatitoMood={gatitoMood}
           />
         ) : null}
+        {tab === 'letters' ? <Letters /> : null}
         {tab === 'draw' ? (
           <DrawCanvas
             daily={daily}

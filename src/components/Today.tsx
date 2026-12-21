@@ -11,6 +11,7 @@ type TodayProps = {
   streak: number
   hasDrawing: boolean
   onDraw: () => void
+  onLetters: () => void
   gatitoMood: 'idle' | 'wave' | 'proud' | 'sleep'
 }
 
@@ -20,6 +21,7 @@ export function Today({
   streak,
   hasDrawing,
   onDraw,
+  onLetters,
   gatitoMood,
 }: TodayProps) {
   const { lang, t } = useLanguage()
@@ -59,6 +61,17 @@ export function Today({
         </p>
         <p className="note-card__body">{daily.note}</p>
       </article>
+
+      <button type="button" className="open-when-teaser ema-card" onClick={onLetters}>
+        <span className="open-when-teaser__wax" aria-hidden="true">
+          封
+        </span>
+        <span className="open-when-teaser__label">
+          <span lang="ja">開封</span> · {t('openWhenTeaserLabel')}
+        </span>
+        <span className="open-when-teaser__body">{t('openWhenTeaserBody')}</span>
+        <span className="open-when-teaser__cta">{t('openWhenTeaserCta')} →</span>
+      </button>
 
       <article className="prompt-card ema-card">
         <p className="prompt-card__label">
