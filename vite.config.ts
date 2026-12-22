@@ -18,12 +18,15 @@ export default defineConfig({
         'story/*.jpg',
         'story/*.jpeg',
         'story/*.webp',
+        'posters/*.jpg',
+        'posters/*.jpeg',
+        'posters/*.webp',
       ],
       manifest: {
         name: 'Palömchen Studio',
         short_name: 'Palömchen',
         description:
-          'A handmade daily creative studio from Andy — prompts, notes, doodles, Gatito’s storybook & mini game.',
+          'A handmade daily creative studio from Andy — prompts, notes, doodles, Gatito’s storybook & mini games.',
         theme_color: '#c23a2b',
         background_color: '#f7f3ea',
         display: 'standalone',
@@ -51,6 +54,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Posters are ~200–340KB; raise ceiling so precache never fails on a large JPG.
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2}'],
         navigateFallback: `${base}index.html`,
         runtimeCaching: [

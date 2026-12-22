@@ -118,7 +118,16 @@ export const ui = {
   next: s('Next →', 'Siguiente →'),
   swipeHint: s('Swipe left or right to turn the page', 'Desliza a izquierda o derecha para pasar página'),
 
-  // Game
+  // Play hub
+  playHubEyebrow: s('Play', 'Jugar'),
+  playHubHeading: s('Choose a game', 'Elige un juego'),
+  playSwitchAria: s('Game picker', 'Selector de juego'),
+  playBlocksTab: s('Gatito Blocks', 'Bloques de Gatito'),
+  playBlocksTabJp: s('弁当', '弁当'),
+  playJourneyTab: s('Gatito’s Journey', 'El viaje de Gatito'),
+  playJourneyTabJp: s('旅', '旅'),
+
+  // Game — Gatito’s Journey
   miniGame: s('Mini game', 'Minijuego'),
   gameTitle: s('Gatito’s Journey', 'El viaje de Gatito'),
   gameSub: s('Tap to hop · collect yarn · dodge shoes', 'Toca para saltar · recoge ovillos · esquiva zapatos'),
@@ -160,6 +169,55 @@ export const ui = {
     'Even short adventures count. Gatito still chooses you every time.',
     'Hasta las aventuras cortas cuentan. Gatito te elige siempre.',
   ),
+
+  // Gatito Blocks / Bento de Gatito
+  blocksEyebrow: s('Bento puzzle', 'Puzzle bentō'),
+  blocksTitle: s('Gatito’s Bento', 'Bento de Gatito'),
+  blocksSub: s(
+    'Drag or tap pieces onto the wooden board · clear rows & columns · unlock travel posters',
+    'Arrastra o toca piezas sobre la tabla · limpia filas y columnas · desbloquea pósters de viaje',
+  ),
+  blocksScore: s('Score', 'Puntos'),
+  blocksBest: s('Best', 'Récord'),
+  blocksLines: s('Lines', 'Líneas'),
+  blocksLifetimeLines: s('Lifetime lines', 'Líneas totales'),
+  blocksNewGame: s('New game', 'Nueva partida'),
+  blocksCombo: s('Combo ×{n}!', '¡Combo ×{n}!'),
+  blocksGameOver: s('Board full', 'Tablero lleno'),
+  blocksGameOverBody: s(
+    'No more pieces fit — what a cozy bento run.',
+    'Ya no cabe ninguna pieza — qué partida tan acogedora.',
+  ),
+  blocksThisRun: s('This run', 'Esta partida'),
+  blocksKeepPlaying: s('Keep playing', 'Seguir jugando'),
+  blocksTrayAria: s('Piece tray', 'Bandeja de piezas'),
+  blocksBoardAria: s('Bento block board', 'Tablero de bloques bentō'),
+  blocksSelectHint: s('Tap a piece, then tap the board', 'Toca una pieza y luego el tablero'),
+  blocksDragHint: s(
+    'Drag pieces onto the board, or tap to select & place',
+    'Arrastra piezas al tablero, o toca para elegir y colocar',
+  ),
+  blocksNextPoster: s(
+    '{current} / {next} lines · Next: {title}',
+    '{current} / {next} líneas · Siguiente: {title}',
+  ),
+  blocksAllPosters: s('All 8 posters unlocked!', '¡Los 8 pósters desbloqueados!'),
+  blocksAlbumBtn: s('Album {n} / 8', 'Álbum {n} / 8'),
+  blocksAlbumTitle: s('Poster Album', 'Álbum de pósters'),
+  blocksAlbumLede: s(
+    'Travel posters Gatito collects as you clear lines — save your favorites as wallpapers.',
+    'Pósters de viaje que Gatito colecciona al limpiar líneas — guarda tus favoritos como fondos.',
+  ),
+  blocksAlbumLocked: s('Unlock at {n} lines', 'Desbloquea con {n} líneas'),
+  blocksAlbumMystery: s('Mystery postcard', 'Postal misteriosa'),
+  blocksUnlocked: s('Poster unlocked!', '¡Póster desbloqueado!'),
+  blocksUnlockedStamp: s('New', 'Nuevo'),
+  blocksSavePoster: s('Save poster', 'Guardar póster'),
+  blocksSavingPoster: s('Saving…', 'Guardando…'),
+  blocksPosterSaved: s('Saved — check your downloads', 'Guardado — mira tus descargas'),
+  blocksPosterShare: s('Share / save', 'Compartir / guardar'),
+  blocksViewerClose: s('Close poster', 'Cerrar póster'),
+  blocksHanko: s('済', '済'),
 
   // Shared
   gatitoAria: s('Gatito the cat', 'Gatito el gato'),
