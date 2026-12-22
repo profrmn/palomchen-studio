@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { DrawCanvas } from './components/DrawCanvas'
 import { Gallery } from './components/Gallery'
-import { Game } from './components/Game'
+import { Play } from './components/Play'
 import { LanguageToggle } from './components/LanguageToggle'
 import { Letters } from './components/Letters'
 import { Nav, type TabId } from './components/Nav'
@@ -169,7 +169,7 @@ export default function App() {
           />
         ) : null}
         {tab === 'story' ? <Storybook /> : null}
-        {tab === 'play' ? <Game /> : null}
+        {tab === 'play' ? <Play /> : null}
       </main>
       <Nav active={tab} onChange={setTab} />
     </div>
